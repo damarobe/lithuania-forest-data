@@ -1,0 +1,12 @@
+indicator,year,value,unit
+Forest area,1990,1945.0,thousand ha
+Forest area,2000,2020.0,thousand ha
+Forest area,2005,2099.0,thousand ha
+Primary forest,1990,20.0,thousand ha
+Primary forest,2000,21.0,thousand ha
+Primary forest,2005,26.0,thousand ha
+Public ownership,2000,77.3,%
+Private ownership,2000,22.7,%
+Native tree species,2005,24.0,species
+Forestry employment,2000,14000.0,people
+"Wood removal, total",2005,7727.0,thousand m³

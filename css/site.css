@@ -1,0 +1,114 @@
+@font-face{font-family:"Sofia Sans";src:url(../fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(../fonts/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Sofia Sans Condensed";src:url(../fonts/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans Condensed";src:url(../fonts/sofia-sans-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+
+/* spruce, lichen, resin, pine bark */
+:root{--spruce:#14392c;--spruce2:#1d4a3a;--on:#f3f7ee;--lichen:#b9cc8f;--resin:#f0a92e;
+--bg:#fff;--ink:#17241e;--soft:#53635a;--line:#d5ddd3;--wash:#edf2e8;--link:#1c6146;--bark:#b4501f;--main:#2f7d5b;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1d17;--ink:#e8efe6;--soft:#a5b5aa;--line:#2c4037;--wash:#182b22;--link:#a7d1a0;--bark:#ec8a52;--main:#7dbb8c;--spruce:#0c2a20;--spruce2:#1d4a3a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:7rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Sofia Sans",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(2.3rem,4.6vw,3.6rem)}
+h2{font-weight:750;font-size:clamp(1.55rem,2.4vw,2rem)}
+h3{font-weight:700;font-size:1.4rem}
+p{margin:0;max-width:68ch}
+a{color:var(--link)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--resin);outline-offset:2px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:clamp(1rem,3vw,2rem)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.6rem;z-index:20}
+[hidden]{display:none!important}
+
+header{position:sticky;top:0;z-index:10;background:var(--spruce);color:var(--on)}
+.bar{display:flex;align-items:center;gap:.75rem;padding-block:.6rem}
+.brand{display:flex;align-items:center;gap:.6rem;margin-right:auto;color:inherit;text-decoration:none;font:800 1.35rem/1 "Sofia Sans Condensed",sans-serif}
+.brand svg{width:26px;height:32px;flex:none}
+.bar button{min-height:44px;padding:0 .9rem;background:transparent;border:1px solid #ffffff55;border-radius:3px;color:inherit}
+.bar button:hover{background:var(--spruce2)}
+nav{overflow-x:auto;scrollbar-width:none}
+nav ul{display:flex;gap:1.5rem;margin:0;padding:0;list-style:none;white-space:nowrap}
+nav li{flex:none}
+nav a{display:block;padding:.55rem 0;color:#d5e2d3;text-decoration:none;border-bottom:4px solid transparent}
+nav a:hover{color:#fff}nav a[aria-current]{color:#fff;font-weight:700;border-color:var(--resin)}
+
+.hero{background:var(--spruce);color:var(--on);border-top:1px solid #ffffff1f}
+.hero .w{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:1rem 2rem;padding-block:1.6rem 1.2rem;align-items:stretch}
+.side{display:flex;flex-direction:column;gap:1.1rem}
+.side p{color:#d9e5d6}
+.layers{display:grid;gap:.4rem}
+.layers button,.tools button,.play{min-height:44px;border:1px solid #ffffff4d;border-radius:3px;background:transparent;color:var(--on);text-align:left;padding:.4rem .8rem}
+.layers button:hover,.tools button:hover,.play:hover{background:var(--spruce2)}
+.layers button[aria-pressed=true]{background:var(--lichen);color:#14281f;border-color:var(--lichen);font-weight:700}
+.top5{display:grid;gap:.3rem;font-size:1rem}
+.top5 div{display:grid;grid-template-columns:8.6rem 1fr 3.4rem;gap:.5rem;align-items:center}
+.top5 i{display:block;height:.7rem;background:var(--resin)}
+.top5 b{text-align:right;font-variant-numeric:tabular-nums}
+.stage{position:relative;min-height:min(66vh,620px)}
+#gl{position:absolute;inset:0;overflow:hidden}#gl canvas{display:block}
+.tag{position:absolute;left:0;top:0;pointer-events:none;font:700 .95rem/1 "Sofia Sans",sans-serif;color:#10231b;background:#f3f7eed9;padding:.2rem .35rem;border-radius:2px;white-space:nowrap}
+.tools{position:absolute;right:0;top:0;display:flex;gap:.35rem;z-index:2}.tools button{min-width:44px;text-align:center;background:var(--spruce)}
+.tip{position:absolute;z-index:3;pointer-events:none;background:#fff;color:#17241e;padding:.5rem .7rem;border-radius:3px;max-width:250px;font-size:.98rem;line-height:1.35}
+.tip b{display:block}
+.time{grid-column:2;display:flex;align-items:center;gap:1rem}
+.time input{flex:1;accent-color:var(--resin);height:44px}
+.time output{font:800 1.9rem/1 "Sofia Sans Condensed",sans-serif;min-width:4.2rem;text-align:right}
+.play{min-width:6rem;text-align:center}
+.key{grid-column:2;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;font-size:.95rem;color:#c8d7c6}
+.ramp{display:flex;align-items:center;gap:.5rem}.ramp i{width:130px;height:.7rem}
+
+.plate{background:var(--spruce);color:var(--on);padding-block:2.4rem;border-top:1px solid #ffffff1f}
+.plate p{margin-top:.7rem;color:#d9e5d6;font-size:1.15rem}
+.band{padding-block:2.6rem}.band+.band{border-top:1px solid var(--line)}
+.wash{background:var(--wash)}
+
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;margin-top:1.2rem}
+.finds a{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:1.2rem;align-items:center;padding:1.15rem 0;border-top:2px solid var(--line);color:inherit;text-decoration:none}
+.finds a:hover h3{text-decoration:underline;text-underline-offset:.15em}
+.finds p{color:var(--soft);margin-top:.35rem}
+.finds svg{width:150px;height:74px;overflow:visible}
+
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 3rem}
+figure{margin:0;display:flex;flex-direction:column}figure.wide{grid-column:1/-1}
+figure p{color:var(--soft);margin-top:.45rem}
+.ch{height:340px;margin-top:.9rem}.wide .ch{height:400px}
+.src{margin-top:.5rem;font-size:.95rem;color:var(--soft)}
+.note{border-left:4px solid var(--resin);padding:.2rem 0 .2rem 1rem;margin-top:1.4rem}
+
+.pick{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem}
+.pick select,.q{min-height:46px;width:100%;max-width:420px;border:1px solid var(--soft);border-radius:3px;background:var(--bg);padding:0 .8rem}
+.pick label{font-weight:700;display:block;margin-bottom:.3rem}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 1.6rem;margin:1.3rem 0 0}
+.facts dt{color:var(--soft)}.facts dd{margin:0;font:800 2.1rem/1.1 "Sofia Sans Condensed",sans-serif}.facts small{display:block;font:400 1rem/1.35 "Sofia Sans",sans-serif;color:var(--soft)}
+
+.pick .ch{height:420px;margin:0}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left}th{color:var(--soft);font-weight:600}
+.span{display:grid;grid-template-columns:minmax(150px,340px) 1fr 6.4rem;gap:.2rem 1rem;align-items:center;margin-top:1.2rem}
+.span div{height:.8rem;background:var(--wash);position:relative}.wash .span div{background:var(--bg)}.span i{position:absolute;inset-block:0;background:var(--main);min-width:5px}
+details{border-top:1px solid var(--line);padding:.9rem 0}
+summary{cursor:pointer}summary b{font-size:1.12rem}summary span{color:var(--soft);display:block;padding-left:1.1rem}
+details p,details ul{margin:.6rem 0 0 1.1rem}
+.cols{color:var(--soft);overflow-wrap:anywhere}
+.issues li{margin-bottom:.7rem;max-width:80ch}
+footer{background:var(--spruce);color:#d9e5d6;padding-block:2rem;margin-top:0}footer a{color:#fff}footer p+p{margin-top:.6rem}
+
+dialog{width:min(640px,94vw);max-height:80vh;border:0;border-radius:4px;padding:1rem;background:var(--bg);color:var(--ink);margin-top:8vh}
+dialog::backdrop{background:#0b1c14b3}
+dialog .q{max-width:none}
+#hits{list-style:none;margin:.6rem 0 0;padding:0}#hits a{display:block;padding:.6rem .4rem;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)}#hits a:hover,#hits a:focus{background:var(--wash)}#hits small{color:var(--soft);display:block;font-size:.95rem}
+
+@media(max-width:900px){
+.hero .w{grid-template-columns:minmax(0,1fr)}.time,.key{grid-column:1}.stage{min-height:min(92vw,520px)}
+.layers{grid-template-columns:1fr 1fr}.side{display:contents}.stage{order:2}.time{order:3}.key{order:4}.top5{order:5}
+.figs,.finds,.pick{grid-template-columns:minmax(0,1fr)}
+.span{grid-template-columns:minmax(0,1fr) 90px 5.8rem}
+}
+@media(max-width:520px){.bar{gap:.4rem}.bar button{padding:0 .7rem;flex:none}.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.finds a{grid-template-columns:minmax(0,1fr) 96px;gap:.8rem}.finds svg{width:96px;height:60px}.tag{font-size:.85rem}.ch{height:320px}.pick .ch{height:330px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

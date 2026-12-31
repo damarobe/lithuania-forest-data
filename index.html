@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lithuania's forests in data</title>
+<meta name="claude:search" content="An interactive data site about Lithuania's forests, in English and Lithuanian. It opens on a 3D map of the municipalities with trees and a year slider, then has pages of charts on forest cover, tree species, harvest, tree cover loss, carbon, forest health, wildlife and private forests, plus a data catalogue. Dark spruce green, lichen and resin colours, with a dark mode.">
+<meta name="description" content="Forest cover, growing stock, harvest, tree cover loss, carbon and forest health in Lithuania, from open data. In English and Lithuanian.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 32'%3E%3Cpath fill='%232f7d5b' d='M13 0l8 11h-4l6 8h-5l8 9H15v4h-4v-4H0l8-9H3l6-8H5z'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/sofia-sans-condensed-latin-wght-normal.woff2">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header>
+  <div class="w bar">
+    <a class="brand" href="#overview"><svg viewBox="0 0 26 32" aria-hidden="true"><path fill="#b9cc8f" d="M13 0l8 11h-4l6 8h-5l8 9H15v4h-4v-4H0l8-9H3l6-8H5z"/></svg><span id="brand">Lithuania's forests in data</span></a>
+    <button id="find">Search</button><button id="lang" lang="lt">Lietuviškai</button><button id="theme">Dark mode</button>
+  </div>
+  <nav class="w" id="nav" aria-label="Sections"></nav>
+</header>
+<main id="main" tabindex="-1"><section class="plate"><div class="w"><h1>Lithuania's forests in data</h1><p>Loading the data…</p></div></section></main>
+<footer><div class="w" id="foot"></div></footer>
+<dialog id="dlg"><input class="q" id="q" type="search" autocomplete="off"><ul id="hits"></ul></dialog>
+<noscript>This site draws its charts with JavaScript. The data is in the data folder as CSV files.</noscript>
+<script src="js/echarts.min.js"></script>
+<script src="js/map3d.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
