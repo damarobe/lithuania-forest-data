@@ -1,6 +1,6 @@
 # Lithuania's forests in data
 
-A static site in English and Lithuanian: a 3D map, 41 topic charts, a page for each of the 60 municipalities, and a data catalogue with CSV files. It needs no server code and no build step.
+A static site in English and Lithuanian: a 3D map, 54 topic charts, a page for each of the 60 municipalities, and a data catalogue with CSV files. It needs no server code and no build step.
 
 ## Publish on GitHub Pages
 
@@ -21,8 +21,8 @@ All paths are relative, so any repository name works. To test it on your compute
 | `js/map3d.min.js` | The 3D map, bundled with Three.js 0.188 (MIT licence) |
 | `src/map3d.js` | Source of the 3D map |
 | `data/site.json` | Everything the site draws |
-| `data/*.csv` | The same data as 25 tables |
-| `analysis/` | The analysis notebook and the raw portal tables it reads |
+| `data/*.csv` | The same data as 33 tables |
+| `analysis/` | The analysis notebooks and the raw portal tables it reads |
 | `fonts/` | Sofia Sans (SIL Open Font Licence) |
 
 To change the 3D map, edit `src/map3d.js`, then run:
@@ -35,7 +35,9 @@ npx esbuild src/map3d.js --bundle --minify --format=iife --outfile=js/map3d.min.
 ## Sources
 
 - Lithuanian Data Portal (State Forest Service, State Data Agency), read through its API
-- State Forest Service: forest assessment of 1 January 2026, private forest management plans 2016-2025, forestry statistics 2023 (chapter 3)
+- State Forest Service: forest assessment of 1 January 2026, private forest management plans 2016-2025, forestry statistics 2019-2021 and 2023 (chapters 3, 6, 7 and 9), forest condition report 2025
+- National Audit Office: forest cover targets
+- Forest fires in 2023: State Forest Enterprise figure reported by paninfo.lt
 - Global Forest Watch country workbook for Lithuania (Hansen et al. 2013; Sims et al. 2025; Harris et al. 2021, updated by Gibbs et al. 2025)
 - Statbase, FAO Global Forest Resources Assessment 2025
 - worldrainforests.com, archived forest profile of Lithuania
