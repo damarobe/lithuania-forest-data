@@ -4,9 +4,11 @@ A static site in English and Lithuanian: a 3D map, 41 topic charts, a page for e
 
 ## Publish on GitHub Pages
 
-1. Create a repository and put the contents of this folder at its root (`index.html` must be at the top level). Keep the empty `.nojekyll` file.
-2. Go to **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-3. The site appears at `https://<user>.github.io/<repository>/` after a minute or two.
+1. Put the contents of this folder at the root of a repository, including the hidden `.github` folder.
+2. Go to **Settings > Pages** and set **Source** to **GitHub Actions**.
+3. Push to `main`, or open **Actions > Deploy to GitHub Pages > Run workflow**. The site appears at `https://<user>.github.io/<repository>/`.
+
+The workflow is `.github/workflows/pages.yml`. To publish without it, set **Source** to **Deploy from a branch**, then choose `main` and `/ (root)`.
 
 All paths are relative, so any repository name works. To test it on your computer, run `python3 -m http.server` in this folder and open `http://localhost:8000`. Opening `index.html` as a file does not work, because browsers block the data request.
 
